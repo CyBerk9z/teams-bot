@@ -1,0 +1,14 @@
+.env
+*.csv
+venv/
+__pycache__/
+
+app/db/master_prisma/prisma
+app/db/tenant_prisma/prisma
+
+tests/
+doc/
+
+connection.txt
+input.txt
+custom_policy.xml

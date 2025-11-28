@@ -1,0 +1,34 @@
+先輩IDを `teams_service.py` に入力していただきありがとうございます。
+
+次に、データベースを最新の状態にし、アプリケーションがその変更を認識できるようにする必要があります。
+
+**以下の手順を実行してください:**
+
+1.  **環境変数を設定する (PowerShell):**
+    ```powershell
+    $env:PYTHONIOENCODING="utf-8"
+    ```
+
+2.  **Prisma Migrate Deploy を実行する:**
+    ```bash
+    npx prisma migrate deploy --schema app/db/tenant_prisma/schema.prisma
+    ```
+    *   もし `Error: ERROR: relation "companies" already exists` のようなエラーが出た場合、データベースの状態が不整合である可能性があります。その場合は、**データが失われることを承知の上で**、以下のコマンドを実行してデータベースをリセットし、スキーマを再適用してください。
+        ```bash
+        npx prisma migrate reset --schema app/db/tenant_prisma/schema.prisma
+        ```
+        (確認プロンプトが表示されたら 'y' と入力して Enter を押してください。)
+        その後、再度 `npx prisma migrate deploy --schema app/db/tenant_prisma/schema.prisma` を実行してください。
+
+3.  **Prisma Generate を実行する:**
+    ```bash
+    npx prisma@5.17.0 generate --schema app/db/tenant_prisma/schema.prisma
+    ```
+
+4.  **アプリケーションを完全に再起動する。**
+
+これらの手順が完了したら、Teamsでメッセージを送信して、ハードコードされた先輩社員のペルソナで応答が返ってくるか確認してください。
+
+**重要:** 外部RAG APIの `DATABASE_ERROR` は依然として未解決です。この問題が解決されない限り、RAG機能（先輩社員ペルソナを含む）はエンドツーエンドで動作しません。
+
+これらのコマンドの実行結果をすべて共有してください。

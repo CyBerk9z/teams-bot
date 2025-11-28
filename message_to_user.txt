@@ -1,0 +1,23 @@
+先輩社員ペルソナ機能のコード変更をすべて再実装し、テスト用に `senior_id` をハードコードするオプションを追加しました。
+
+**次にあなたが行うべきこと:**
+
+1.  **`SENIOR_ID_FOR_TESTING` を設定する:**
+    *   `app/services/teams/teams_service.py` ファイルを開きます。
+    *   `SENIOR_ID_FOR_TESTING: Optional[str] = None` の行を見つけます。
+    *   `None` を、データベースに存在する**実際の先輩社員のID**に置き換えます (例: `SENIOR_ID_FOR_TESTING: Optional[str] = "your_senior_id_here"`)。
+
+2.  **データベースのマイグレーションを実行する:**
+    *   `$env:PYTHONIOENCODING="utf-8"` を設定します。
+    *   `npx prisma migrate deploy --schema app/db/tenant_prisma/schema.prisma` を実行します。
+    *   `npx prisma generate --schema app/db/tenant_prisma/schema.prisma` を実行します。
+    *   もし `companies` テーブルが既に存在するなどのエラーが出た場合は、**データが失われることを承知の上で** `npx prisma migrate reset --schema app/db/tenant_prisma/schema.prisma` を実行し、その後 `db push` と `generate` を再度実行してください。
+
+3.  **アプリケーションを再起動する。**
+
+4.  **外部RAG APIの `DATABASE_ERROR` を解決する。**
+    *   これは、外部APIの提供者に連絡するなどして、外部で解決する必要があります。この問題が解決されない限り、先輩社員ペルソナ機能を含むRAG機能はエンドツーエンドで正しく動作しません。
+
+これらの手順が完了し、外部RAG APIが正常に動作するようになったら、Teamsでメッセージを送信して、ハードコードされた先輩社員のペルソナで応答が返ってくるか確認してください。
+
+他に、現在のプロジェクトに関して何かお手伝いできることはありますか？

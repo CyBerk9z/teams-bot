@@ -1,0 +1,43 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.16",
+    "version": "1.0.0",
+    "id": "e22895e1-b02d-4c4c-90c9-b4d1130b512a",
+    "packageName": "com.package.name",
+    "developer": {
+        "name": "Your Company Name",
+        "websiteUrl": "https://www.yourcompany.com",
+        "privacyUrl": "https://www.yourcompany.com/privacy",
+        "termsOfUseUrl": "https://www.yourcompany.com/terms"
+    },
+    "name": {
+        "short": "TeamsBOTsaiXgen",
+        "full": "TeamsBOTsaiXgen Full Name"
+    },
+    "description": {
+        "short": "Short description of your bot.",
+        "full": "Full description of your bot."
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "accentColor": "#FFFFFF",
+    "bots": [
+        {
+            "botId": "e22895e1-b02d-4c4c-90c9-b4d1130b512a",
+            "scopes": [
+                "personal",
+                "team",
+                "groupchat"
+            ],
+            "supportsFiles": false,
+            "isNotificationOnly": false
+        }
+    ],
+    "permissions": [
+        "identity",
+        "messageTeamMembers"
+    ],
+    "validDomains": []
+}
